@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أثينا في العصر الكلاسيكي | الأستاذ رياض سليمي</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        aegean: {50:'#eef4fb',100:'#d9e6f5',200:'#b3cde9',300:'#7fa8d6',400:'#4a7fbe',500:'#2b5d9e',600:'#1e4680',700:'#183a6b',800:'#142f55',900:'#0f2340',950:'#0a1830'},
+        gold: {300:'#E7CE7E',400:'#DCBB55',500:'#C9A227',600:'#A9861B'},
+        marble: '#F8F5EE',
+        terracotta: '#B85C38',
+        olive: '#6B7A3A'
+      },
+      fontFamily: {
+        body: ['Cairo','sans-serif'],
+        display: ['Amiri','serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+  html{scroll-behavior:smooth}
+  body{font-family:'Cairo',sans-serif;background:#F8F5EE}
+  h1,h2,h3,.font-display{font-family:'Amiri','Cairo',serif}
+  ::selection{background:#C9A227;color:#0a1830}
+
+  /* شريط التقدم */
+  #progress{position:fixed;top:0;right:0;height:4px;background:linear-gradient(90deg,#C9A227,#E7CE7E);z-index:60;width:0%}
+
+  /* التنقل */
+  .nav-link{position:relative;transition:color .3s}
+  .nav-link::after{content:'';position:absolute;bottom:-6px;right:0;width:0;height:2px;background:#C9A227;transition:width .3s}
+  .nav-link:hover::after,.nav-link.active::after{width:100%}
+  .nav-link.active{color:#E7CE7E}
+
+  /* الظهور عند التمرير */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  .reveal.d1{transition-delay:.15s}.reveal.d2{transition-delay:.3s}.reveal.d3{transition-delay:.45s}
+
+  /* فاصل يوناني */
+  .greek-divider{display:flex;align-items:center;gap:14px;margin:0 auto;max-width:340px}
+  .greek-divider::before,.greek-divider::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,transparent,#C9A227,transparent)}
+  .greek-divider span{color:#C9A227;font-size:20px;line-height:1}
+
+  /* زخرفة أعمدة للواجهة */
+  .columns-bg{
+    background-image:
+      linear-gradient(90deg,rgba(201,162,39,.07) 2px,transparent 2px),
+      linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:60px 100%,100% 46px;
+  }
+
+  /* الخط الزمني */
+  .tl-node{transition:all .3s}
+  .tl-node.active .tl-dot{transform:scale(1.35);box-shadow:0 0 0 6px rgba(201,162,39,.25)}
+  .tl-dot{transition:all .3s}
+
+  /* الجداول */
+  .styled-table th{background:#142f55;color:#E7CE7E;font-weight:700}
+  .styled-table tr:nth-child(even){background:#eef4fb}
+  .styled-table tr:hover{background:#f3ead1}
+
+  /* التبويبات */
+  .tab-btn.active{background:#142f55;color:#E7CE7E;box-shadow:0 8px 20px -8px rgba(20,47,85,.5)}
+
+  /* بطاقات الشخصيات */
+  .fig-card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -18px rgba(20,47,85,.45)}
+
+  /* الاختبار */
+  .opt-btn.correct{background:#e8f3e2;border-color:#5c9c46;color:#2f5c22}
+  .opt-btn.wrong{background:#fdeaea;border-color:#d9534f;color:#8a2e2a}
+  .opt-btn:disabled{cursor:not-allowed}
+
+  .tf-btn.correct{background:#e8f3e2;border-color:#5c9c46;color:#2f5c22}
+  .tf-btn.wrong{background:#fdeaea;border-color:#d9534f;color:#8a2e2a}
+
+  .chip-order:disabled{opacity:.35}
+
+  /* بطاقة الوثيقة */
+  .doc-paper{background:linear-gradient(180deg,#fffdf5,#fdf8ea);position:relative}
+  .doc-paper::before{content:'';position:absolute;inset:8px;border:1px solid rgba(201,162,39,.5);pointer-events:none}
+
+  @media print{ .no-print{display:none!important} body{background:#fff} }
+</style>
+</head>
+<body class="text-slate-800">
+
+<div id="progress"></div>
+
+<!-- ================= شريط التنقل ================= -->
+<nav class="fixed top-0 inset-x-0 z-50 bg-aegean-950/90 backdrop-blur-md border-b border-gold-500/30 no-print">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16">
+      <a href="#home" class="flex items-center gap-3">
+        <span class="text-2xl">🏛️</span>
+        <span class="font-display font-bold text-lg sm:text-xl text-white">أثينا في <span class="text-gold-400">العصر الكلاسيكي</span></span>
+      </a>
+      <div class="hidden lg:flex items-center gap-7 text-sm font-semibold text-aegean-100">
+        <a href="#objectives" class="nav-link">الأهداف والمفاهيم</a>
+        <a href="#intro" class="nav-link">المقدمة</a>
+        <a href="#element1" class="nav-link">النظام الديمقراطي</a>
+        <a href="#element2" class="nav-link">الازدهار الفكري والفني</a>
+        <a href="#conclusion" class="nav-link">الخاتمة</a>
+        <a href="#activities" class="nav-link">أنشطة مهارية</a>
+      </div>
+      <button id="menu-btn" class="lg:hidden text-gold-400 text-2xl focus:outline-none" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden lg:hidden bg-aegean-900 border-t border-gold-500/20 px-6 py-4 space-y-3 text-aegean-100 font-semibold">
+    <a href="#objectives" class="block hover:text-gold-400 transition">الأهداف والمفاهيم</a>
+    <a href="#intro" class="block hover:text-gold-400 transition">المقدمة والإشكالية</a>
+    <a href="#element1" class="block hover:text-gold-400 transition">النظام الديمقراطي</a>
+    <a href="#element2" class="block hover:text-gold-400 transition">الازدهار الفكري والفني</a>
+    <a href="#conclusion" class="block hover:text-gold-400 transition">الخاتمة</a>
+    <a href="#activities" class="block hover:text-gold-400 transition">أنشطة مهارية</a>
+  </div>
+</nav>
+
+<!-- ================= الواجهة ================= -->
+<header id="home" class="relative min-h-screen flex items-center columns-bg bg-gradient-to-b from-aegean-950 via-aegean-800 to-aegean-900 overflow-hidden pt-20">
+  <div class="absolute -left-24 -bottom-24 opacity-20 pointer-events-none select-none">
+    <svg width="420" height="300" viewBox="0 0 200 130" fill="none" stroke="#C9A227" stroke-width="2">
+      <polygon points="15,35 100,5 185,35"/>
+      <rect x="12" y="35" width="176" height="9"/>
+      <rect x="18" y="44" width="14" height="60"/><rect x="44" y="44" width="14" height="60"/>
+      <rect x="70" y="44" width="14" height="60"/><rect x="93" y="44" width="14" height="60"/>
+      <rect x="119" y="44" width="14" height="60"/><rect x="145" y="44" width="14" height="60"/>
+      <rect x="168" y="44" width="14" height="60"/>
+      <rect x="8" y="104" width="184" height="8"/><rect x="4" y="112" width="192" height="8"/><rect x="0" y="120" width="200" height="8"/>
+    </svg>
+  </div>
+  <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-l from-gold-500 via-gold-300 to-gold-500"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+    <div class="text-center lg:text-right">
+      <p class="inline-block text-gold-400 border border-gold-500/40 rounded-full px-5 py-1.5 text-sm font-bold mb-6 tracking-wide">مادة التاريخ · الوحدة الأولى</p>
+      <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight mb-4">
+        أثينا في <span class="text-transparent bg-clip-text bg-gradient-to-l from-gold-300 to-gold-500">العصر الكلاسيكي</span>
+      </h1>
+      <p class="text-aegean-100/90 text-lg sm:text-xl leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+        من أزمة اجتماعية وسياسية إلى <strong class="text-gold-300">أول نظام ديمقراطي في العالم</strong>، ومن مدينة متعثّرة إلى منارة للفكر والفنّ أضاءت مسار الحضارة الإنسانية.
+      </p>
+      <div class="flex flex-wrap gap-3 justify-center lg:justify-start text-sm font-bold">
+        <span class="bg-white/10 border border-white/15 text-white rounded-xl px-4 py-2">👨‍🏫 إعداد: الأستاذ رياض سليمي</span>
+        <span class="bg-white/10 border border-white/15 text-white rounded-xl px-4 py-2">🎓 المستوى: السابعة أساسي</span>
+        <span class="bg-white/10 border border-white/15 text-white rounded-xl px-4 py-2">📅 السنة الدراسية 2026 / 2027</span>
+      </div>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center lg:justify-start no-print">
+        <a href="#element1" class="bg-gradient-to-l from-gold-500 to-gold-400 text-aegean-950 font-bold rounded-xl px-8 py-3.5 shadow-lg shadow-gold-500/30 hover:shadow-gold-400/50 hover:-translate-y-0.5 transition">🚀 ابدأ رحلة الدرس</a>
+        <a href="#activities" class="border-2 border-gold-400/60 text-gold-300 font-bold rounded-xl px-8 py-3.5 hover:bg-gold-400/10 transition">✏️ أنشطة مهارية</a>
+      </div>
+    </div>
+
+    <div class="hidden lg:flex justify-center">
+      <div class="relative">
+        <div class="absolute inset-0 bg-gold-500/20 blur-3xl rounded-full"></div>
+        <svg width="360" height="270" viewBox="0 0 200 130" class="relative drop-shadow-2xl">
+          <defs>
+            <linearGradient id="mg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#E7CE7E"/><stop offset="1" stop-color="#A9861B"/>
+            </linearGradient>
+          </defs>
+          <g stroke="url(#mg)" stroke-width="2.4" fill="rgba(201,162,39,.08)">
+            <polygon points="15,35 100,5 185,35"/>
+            <rect x="12" y="35" width="176" height="9"/>
+            <rect x="18" y="44" width="14" height="60"/><rect x="44" y="44" width="14" height="60"/>
+            <rect x="70" y="44" width="14" height="60"/><rect x="93" y="44" width="14" height="60"/>
+            <rect x="119" y="44" width="14" height="60"/><rect x="145" y="44" width="14" height="60"/>
+            <rect x="168" y="44" width="14" height="60"/>
+            <rect x="8" y="104" width="184" height="8"/><rect x="4" y="112" width="192" height="8"/><rect x="0" y="120" width="200" height="8"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <a href="#objectives" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-gold-400 animate-bounce text-3xl no-print" aria-label="انزل">⌄</a>
+</header>
+
+<!-- ================= الأهداف ================= -->
+<section id="objectives" class="py-20 scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-14 reveal">
+      <span class="text-gold-600 font-bold text-sm tracking-widest">01 · توجيهات الدرس</span>
+      <h2 class="text-4xl sm:text-5xl font-bold text-aegean-900 mt-2">الأهداف والمفاهيم</h2>
+      <div class="greek-divider mt-5"><span>❖</span></div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="reveal d1 bg-white rounded-3xl p-8 shadow-xl shadow-aegean-900/5 border-t-4 border-gold-500">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-aegean-700 to-aegean-900 flex items-center justify-center text-2xl">🎯</div>
+          <h3 class="text-2xl font-bold text-aegean-900">الأهداف المعرفية</h3>
+        </div>
+        <ul class="space-y-3 text-slate-700 leading-relaxed">
+          <li class="flex gap-3"><span class="text-gold-500 font-bold">◆</span>تعريف المدينة الإغريقية (البوليس) والنظام الديمقراطي.</li>
+          <li class="flex gap-3"><span class="text-gold-500 font-bold">◆</span>تحديد أسباب ظهور النظام الديمقراطي بأثينا ومراحل تطوّره.</li>
+          <li class="flex gap-3"><span class="text-gold-500 font-bold">◆</span>وصف مؤسسات النظام الديمقراطي الأثيني ووظيفة كل مؤسسة.</li>
+          <li class="flex gap-3"><span class="text-gold-500 font-bold">◆</span>إبراز مزايا الديمقراطية الأثينية ونقائصها.</li>
+          <li class="flex gap-3"><span class="text-gold-500 font-bold">◆</span>التعرّف على مظاهر الازدهار الفكري والفني وأبرز أعلامه.</li>
+        </ul>
+      </div>
+
+      <div class="reveal d2 bg-white rounded-3xl p-8 shadow-xl shadow-aegean-900/5 border-t-4 border-aegean-600">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-2xl">🛠️</div>
+          <h3 class="text-2xl font-bold text-aegean-900">الأهداف المهارية</h3>
+        </div>
+        <ul class="space-y-3 text-slate-700 leading-relaxed">
+          <li class="flex gap-3"><span class="text-aegean-500 font-bold">◆</span>إنجاز خط زمني يبرز مراحل تطوّر الديمقراطية الأثينية.</li>
+          <li class="flex gap-3"><span class="text-aegean-500 font-bold">◆</span>استغلال الوثائق (نصوص، جداول، آثار) لاستخراج المعلومات.</li>
+          <li class="flex gap-3"><span class="text-aegean-500 font-bold">◆</span>إنجاز جداول تصنيف ومقارنة بين المعطيات التاريخية.</li>
+          <li class="flex gap-3"><span class="text-aegean-500 font-bold">◆</span>تنمية الحسّ النقدي بربط مكتسبات الماضي بقضايا الحاضر.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- المفاهيم -->
+    <div class="mt-16 reveal">
+      <h3 class="text-3xl font-bold text-aegean-900 text-center mb-2">شرح المفاهيم الأساسية</h3>
+      <p class="text-center text-slate-500 mb-8">انقر على أي مفهوم لقراءة تعريفه</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="concept bg-aegean-50 border border-aegean-100 rounded-2xl p-6 hover:shadow-lg hover:-translate-y-1 transition cursor-pointer" data-def="نظام حكم يقوم على سلطة الشعب (ديموس = الشعب / كراتوس = السلطة)، أي حكم الشعب بالشعب لفائدة الشعب.">
+          <span class="text-3xl">⚖️</span><h4 class="font-bold text-aegean-800 mt-3 text-lg">الديمقراطية</h4>
+          <p class="concept-def text-slate-600 text-sm mt-2 leading-relaxed">اضغط لعرض التعريف…</p>
+        </div>
+        <div class="concept bg-aegean-50 border border-aegean-100 rounded-2xl p-6 hover:shadow-lg hover:-translate-y-1 transition cursor-pointer" data-def="المدينة-الدولة عند الإغريق: مدينة مستقلة سياسيًا وذات قوانين وحكومة وجيش خاصين، مثل أثينا وإسبرطة.">
+          <span class="text-3xl">🏛️</span><h4 class="font-bold text-aegean-800 mt-3 text-lg">البوليس Polis</h4>
+          <p class="concept-def text-slate-600 text-sm mt-2 leading-relaxed">اضغط لعرض التعريف…</p>
+        </div>
+        <div class="concept bg-aegean-50 border border-aegean-100 rounded-2xl p-6 hover:shadow-lg hover:-translate-y-1 transition cursor-pointer" data-def="الجمعية العامة لمواطني أثينا الذين تجاوزوا العشرين سنة، وتُعدّ السلطة العليا في النظام الديمقراطي.">
+          <span class="text-3xl">🗳️</span><h4 class="font-bold text-aegean-800 mt-3 text-lg">الإيككليسيا</h4>
+          <p class="concept-def text-slate-600 text-sm mt-2 leading-relaxed">اضغط لعرض التعريف…</p>
+        </div>
+        <div class="concept bg-aegean-50 border border-aegean-100 rounded-2xl p-6 hover:shadow-lg hover:-translate-y-1 transition cursor-pointer" data-def="نظام «الطرد» أو «الرحل»: تصويت الإيككليسيا على نفي الشخص الخطر على النظام الديمقراطي مدّة عشر سنوات، بالتصويت على شظايا الفخار (الأوستراكا).">
+          <span class="text-3xl">🏺</span><h4 class="font-bold text-aegean-800 mt-3 text-lg">الأوستراكيزم</h4>
+          <p class="concept-def text-slate-600 text-sm mt-2 leading-relaxed">اضغط لعرض التعريف…</p>
+        </div>
+        <div class="concept bg-aegean-50 border border-aegean-100 rounded-2xl p-6 hover:shadow-lg hover:-translate-y-1 transition cursor-pointer" data-def="مجلس الشيوخ القديم بأثينا، كانت تُحتكر عضويته من قِبل الأرستقراطية قبل أن تُحدّد صلاحياته مع توطيد الديمقراطية.">
+          <span class="text-3xl">🏛️</span><h4 class="font-bold text-aegean-800 mt-3 text-lg">الأريوباغ</h4>
+          <p class="concept-def text-slate-600 text-sm mt-2 leading-relaxed">اضغط لعرض التعريف…</p>
+        </div>
+        <div class="concept bg-aegean-50 border border-aegean-100 rounded-2xl p-6 hover:shadow-lg hover:-translate-y-1 transition cursor-pointer" data-def="طريقة لاختيار المسؤولين والقضاة اعتمادًا على الحظّ (القرعة) لضمان تكافؤ الفرص بين المواطنين.">
+          <span class="text-3xl">🎲</span><h4 class="font-bold text-aegean-800 mt-3 text-lg">القرعة</h4>
+          <p class="concept-def text-slate-600 text-sm mt-2 leading-relaxed">اضغط لعرض التعريف…</p>
+        </div>
+        <div class="concept bg-aegean-50 border border-aegean-100 rounded-2xl p-6 hover:shadow-lg hover:-translate-y-1 transition cursor-pointer" data-def="الأجانب الأحرار المقيمون بأثينا، كانوا يدفعون الضرائب دون أن يتمتّعوا بحقوق المواطنة.">
+          <span class="text-3xl">🌍</span><h4 class="font-bold text-aegean-800 mt-3 text-lg">الميتيك</h4>
+          <p class="concept-def text-slate-600 text-sm mt-2 leading-relaxed">اضغط لعرض التعريف…</p>
+        </div>
+        <div class="concept bg-aegean-50 border border-aegean-100 rounded-2xl p-6 hover:shadow-lg hover:-translate-y-1 transition cursor-pointer" data-def="فترة ذروة الحضارة الإغريقية (القرنان 5 و4 ق.م) التي شهدت توطيد الديمقراطية وتفوّق الفكر والفن، وأصبحت نموذجًا «كلاسيكيًا» يُحتذى.">
+          <span class="text-3xl">📜</span><h4 class="font-bold text-aegean-800 mt-3 text-lg">العصر الكلاسيكي</h4>
+          <p class="concept-def text-slate-600 text-sm mt-2 leading-relaxed">اضغط لعرض التعريف…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= المقدمة والإشكالية ================= -->
+<section id="intro" class="py-20 bg-aegean-950 relative overflow-hidden scroll-mt-20">
+  <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-gold-500 via-gold-300 to-gold-500"></div>
+  <div class="absolute inset-0 opacity-40 columns-bg"></div>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+    <div class="text-center mb-12 reveal">
+      <span class="text-gold-400 font-bold text-sm tracking-widest">02 · مدخل الدرس</span>
+      <h2 class="text-4xl sm:text-5xl font-bold text-white mt-2">المقدمة والإشكالية</h2>
+      <div class="greek-divider mt-5"><span>❖</span></div>
+    </div>
+
+    <div class="reveal d1 bg-white/5 border border-white/10 rounded-3xl p-8 sm:p-10 backdrop-blur">
+      <p class="text-lg sm:text-xl text-aegean-100 leading-loose text-center">
+        برزت <strong class="text-gold-300">أثينا</strong> خلال العصر الكلاسيكي (القرنان 5 و4 ق.م) في مقدمة المدن الإغريقية، إذ تمكّنت من تجاوز أزمة اجتماعية وسياسية طاحنة لتُرسّي <strong class="text-gold-300">أول نظام ديمقراطي في العالم</strong>، كما عرفت ازدهارًا فكريًا وفنيًا استثنائيًا جعلها منارةً للحضارة الإنسانية وإرهاصةً لقيم العصر الحديث.
+      </p>
+      <div class="mt-8 bg-gradient-to-l from-gold-500/15 to-transparent border-r-4 border-gold-500 rounded-l-2xl p-6">
+        <p class="text-gold-300 font-bold mb-2 flex items-center gap-2"><span class="text-xl">❔</span> الإشكالية :</p>
+        <p class="text-white text-lg sm:text-xl font-display font-bold leading-relaxed">
+          ما أبرز مظاهر التحوّل الديمقراطي والازدهار الحضاري اللذين ميّزا أثينا خلال العصر الكلاسيكي؟
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= العنصر الأول ================= -->
+<section id="element1" class="py-20 scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-6 reveal">
+      <span class="text-gold-600 font-bold text-sm tracking-widest">03 · العنصر الأول</span>
+      <h2 class="text-4xl sm:text-5xl font-bold text-aegean-900 mt-2">ظهور أول نظام ديمقراطي في العالم</h2>
+      <div class="greek-divider mt-5"><span>❖</span></div>
+    </div>
+
+    <!-- 1. الأسباب -->
+    <h3 class="reveal text-2xl sm:text-3xl font-bold text-aegean-800 mb-8 flex items-center gap-3">
+      <span class="w-10 h-10 rounded-xl bg-aegean-900 text-gold-400 flex items-center justify-center text-lg font-bold font-display">1</span>
+      أسباب ظهور النظام الديمقراطي بأثينا
+    </h3>
+
+    <div class="grid md:grid-cols-2 gap-8 mb-10">
+      <div class="reveal d1 bg-white rounded-3xl p-8 shadow-xl shadow-aegean-900/5 border-r-4 border-terracotta">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="text-3xl">🔥</span>
+          <h4 class="text-xl font-bold text-terracotta">الأزمة الاجتماعية والاقتصادية</h4>
+        </div>
+        <ul class="space-y-3 text-slate-700 leading-relaxed">
+          <li class="flex gap-2"><span class="text-terracotta">◆</span>احتكار الأرستقراطية للأراضي والثروة وتفشّي الفقر بين عامة الشعب.</li>
+          <li class="flex gap-2"><span class="text-terracotta">◆</span>تراكم ديون الفلاحين الصغار وسقوطهم في عبودية الدائنين.</li>
+          <li class="flex gap-2"><span class="text-terracotta">◆</span>توتّر اجتماعي حادّ وصراع طبقي هدّد وحدة المدينة.</li>
+        </ul>
+      </div>
+      <div class="reveal d2 bg-white rounded-3xl p-8 shadow-xl shadow-aegean-900/5 border-r-4 border-aegean-600">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="text-3xl">👑</span>
+          <h4 class="text-xl font-bold text-aegean-700">الأزمة السياسية</h4>
+        </div>
+        <ul class="space-y-3 text-slate-700 leading-relaxed">
+          <li class="flex gap-2"><span class="text-aegean-500">◆</span>احتكار الأرستقراطية (مجلس الأريوباغ) للحكم والقانون العرفي.</li>
+          <li class="flex gap-2"><span class="text-aegean-500">◆</span>غياب قوانين مكتوبة عادلة تضمن حقوق المواطنين.</li>
+          <li class="flex gap-2"><span class="text-aegean-500">◆</span>محاولات الاستبداد والانقسامات الداخلية بين الفئات.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reveal d3 text-center mb-14">
+      <div class="inline-block bg-gradient-to-l from-gold-500 to-gold-400 text-aegean-950 rounded-2xl px-8 py-5 shadow-lg shadow-gold-500/30 max-w-3xl">
+        <p class="font-bold text-lg"><span class="text-2xl ml-2">⬇️</span> الخروج من الأزمة :</p>
+        <p class="leading-relaxed mt-1">سلسلة من الإصلاحات المتدرّجة بدأت بقوانين دراكو المكتوبة، ثم إصلاحات صولون وكليستيناس، لتتوّج في عهد بيريكلاس بإرساء الديمقراطية المباشرة.</p>
+      </div>
+    </div>
+
+    <!-- 2. الخط الزمني -->
+    <h3 class="reveal text-2xl sm:text-3xl font-bold text-aegean-800 mb-4 flex items-center gap-3">
+      <span class="w-10 h-10 rounded-xl bg-aegean-900 text-gold-400 flex items-center justify-center text-lg font-bold font-display">2</span>
+      تطوّر النظام الديمقراطي الأثيني
+    </h3>
+    <p class="reveal text-slate-500 mb-10">🖱️ انقر على محطات الخط الزمني لاستعراض تفاصيل كل مرحلة</p>
+
+    <div class="reveal bg-aegean-950 rounded-3xl p-6 sm:p-10 shadow-2xl mb-8">
+      <div class="relative">
+        <div class="absolute top-5 right-4 left-4 h-1 bg-gradient-to-l from-gold-500/30 via-gold-500 to-gold-500/30 rounded-full"></div>
+        <div id="timeline" class="relative flex flex-wrap sm:flex-nowrap justify-between gap-4 overflow-x-auto pb-2">
+          <!-- العقد تُنشأ بالجافاسكريبت -->
+        </div>
+      </div>
+      <div id="tl-detail" class="mt-8 bg-white/5 border border-gold-500/25 rounded-2xl p-6 sm:p-8 text-aegean-100 leading-relaxed min-h-[110px]">
+        <p class="text-gold-400">اختر محطة من الخط الزمني أعلاه لعرض التفاصيل…</p>
+      </div>
+    </div>
+
+    <!-- جدول المصلحين -->
+    <div class="reveal mb-16">
+      <h4 class="text-xl font-bold text-aegean-800 mb-4 flex items-center gap-2"><span class="text-2xl">📋</span> جدول المصلحين وأبرز إصلاحاتهم</h4>
+      <div class="overflow-x-auto rounded-2xl shadow-lg border border-aegean-100">
+        <table class="styled-table w-full text-right min-w-[720px] bg-white">
+          <thead>
+            <tr class="text-lg">
+              <th class="p-4 font-display">المُصلِح</th>
+              <th class="p-4 font-display">التاريخ</th>
+              <th class="p-4 font-display">أبرز الإصلاحات</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-aegean-100">
+            <tr>
+              <td class="p-4 font-bold text-aegean-800">صولون</td>
+              <td class="p-4 text-gold-600 font-bold">594 ق.م</td>
+              <td class="p-4 leading-relaxed">إلغاء ديون الفلاحين ومنع استرقاق الأحرار بسبب الدين · تقسيم المجتمع إلى 4 طبقات حسب الثروة لا النسب · تأسيس محكمة الشعب (الهيلياية).</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-aegean-800">كليستيناس</td>
+              <td class="p-4 text-gold-600 font-bold">508 ق.م</td>
+              <td class="p-4 leading-relaxed">إعادة تقسيم أثينا إلى 10 قبائل لكسر نفوذ الأرستقراطية · إنشاء مجلس الخمسمائة (البولي) · توسيع صلاحيات الإيككليسيا · سنّ نظام الطرد (الأوستراكيزم).</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-aegean-800">بيريكلاس</td>
+              <td class="p-4 text-gold-600 font-bold">443 – 429 ق.م</td>
+              <td class="p-4 leading-relaxed">إرساء الديمقراطية المباشرة · دفع أجر لشاغلي الوظائف العمومية · انتخاب القضاة بالقرعة · المساواة أمام القانون — «العصر الذهبي» لأثينا.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. المؤسسات -->
+    <h3 class="reveal text-2xl sm:text-3xl font-bold text-aegean-800 mb-8 flex items-center gap-3">
+      <span class="w-10 h-10 rounded-xl bg-aegean-900 text-gold-400 flex items-center justify-center text-lg font-bold font-display">3</span>
+      مؤسسات النظام الديمقراطي الأثيني
+    </h3>
+    <div class="reveal mb-16">
+      <div class="overflow-x-auto rounded-2xl shadow-lg border border-aegean-100">
+        <table class="styled-table w-full text-right min-w-[860px] bg-white">
+          <thead>
+            <tr class="text-lg">
+              <th class="p-4 font-display">المؤسسة</th>
+              <th class="p-4 font-display">التركيبة</th>
+              <th class="p-4 font-display">الصلاحيات</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-aegean-100">
+            <tr>
+              <td class="p-4 font-bold text-aegean-800">🗳️ الإيككليسيا<br><span class="text-sm font-normal text-slate-500">(جمعية الشعب)</span></td>
+              <td class="p-4">جميع المواطنين فوق 20 سنة، تجتمع بانتظام (3 إلى 4 مرّات شهريًا).</td>
+              <td class="p-4 leading-relaxed">السلطة العليا: التشريع والتصويت على القوانين · إعلان الحرب والسلم · انتخاب المسؤولين ومحاسبتهم.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-aegean-800">🏛️ البولي<br><span class="text-sm font-normal text-slate-500">(مجلس الخمسمائة)</span></td>
+              <td class="p-4">500 عضو منتخبين بالقرعة (50 عضوًا عن كل قبيلة من القبائل العشر).</td>
+              <td class="p-4 leading-relaxed">إعداد مشاريع القوانين وعرضها على الإيككليسيا · تنفيذ قراراتها · تسيير الشؤون اليومية للدولة.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-aegean-800">⚖️ الهيلياية<br><span class="text-sm font-normal text-slate-500">(المحكمة الشعبية)</span></td>
+              <td class="p-4">6000 قاضٍ يُنتخبون سنويًا بالقرعة، ويعملون في دوائر قضائية.</td>
+              <td class="p-4 leading-relaxed">القضاء في النزادات · مراقبة القوانين ومحاسبة المسؤولين قبل وبعد تولّيهم المهام.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-aegean-800">⚔️ الستراتيغوس<br><span class="text-sm font-normal text-slate-500">(مجلس القادة العشرة)</span></td>
+              <td class="p-4">10 قادة منتخبون بالتصويت لمدّة سنة قابلة للتجديد.</td>
+              <td class="p-4 leading-relaxed">قيادة الجيش والأسطول · تنفيذ السياسة الخارجية · يترأس أحدُهم الدولة (مثل بيريكلاس).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 4. المزايا والنقائص -->
+    <h3 class="reveal text-2xl sm:text-3xl font-bold text-aegean-800 mb-8 flex items-center gap-3">
+      <span class="w-10 h-10 rounded-xl bg-aegean-900 text-gold-400 flex items-center justify-center text-lg font-bold font-display">4</span>
+      مزايا النظام الديمقراطي الأثيني ونقائصه
+    </h3>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="reveal d1 bg-gradient-to-b from-olive/10 to-white rounded-3xl p-8 border-2 border-olive/30">
+        <h4 class="text-2xl font-bold text-olive mb-6 flex items-center gap-2"><span class="text-2xl">✅</span> المزايا</h4>
+        <ul class="space-y-4 text-slate-700 leading-relaxed">
+          <li class="flex gap-3"><span class="text-olive font-bold shrink-0">①</span>أول تجربة ديمقراطية في تاريخ البشرية ونموذج احتُذي عبر العصور.</li>
+          <li class="flex gap-3"><span class="text-olive font-bold shrink-0">②</span>المساواة أمام القانون بين المواطنين (مبدأ «الإيسونوميا»).</li>
+          <li class="flex gap-3"><span class="text-olive font-bold shrink-0">③</span>مشاركة واسعة للمواطنين في الحكم عبر المؤسسات المنتخبة.</li>
+          <li class="flex gap-3"><span class="text-olive font-bold shrink-0">④</span>مراقبة المسؤولين ومحاسبتهم ودفع أجرٍ لتسهيل المشاركة.</li>
+        </ul>
+      </div>
+      <div class="reveal d2 bg-gradient-to-b from-terracotta/10 to-white rounded-3xl p-8 border-2 border-terracotta/30">
+        <h4 class="text-2xl font-bold text-terracotta mb-6 flex items-center gap-2"><span class="text-2xl">⛔</span> النقائص</h4>
+        <ul class="space-y-4 text-slate-700 leading-relaxed">
+          <li class="flex gap-3"><span class="text-terracotta font-bold shrink-0">①</span>قصر المواطنة على الرجال الأحرار من أبوين أثينيّين: النساء والأجانب (الميتيك) والعبيد مستثنون رغم أنهم أكثر من 85% من السكان.</li>
+          <li class="flex gap-3"><span class="text-terracotta font-bold shrink-0">②</span>ديمقراطية مباشرة لا تصلح إلا لمدينة صغيرة العدد.</li>
+          <li class="flex gap-3"><span class="text-terracotta font-bold shrink-0">③</span>اختيار بعض المسؤولين بالقرعة قد يُسند المناصب لغير الأكفاء.</li>
+          <li class="flex gap-3"><span class="text-terracotta font-bold shrink-0">④</span>خطر إبعاد الأبرياء بنظام الطرد، وتأثير الخطباء والوعود الزائفة على قرارات الجمعية.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= العنصر الثاني ================= -->
+<section id="element2" class="py-20 bg-aegean-950 relative overflow-hidden scroll-mt-20">
+  <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-gold-500 via-gold-300 to-gold-500"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+    <div class="text-center mb-14 reveal">
+      <span class="text-gold-400 font-bold text-sm tracking-widest">04 · العنصر الثاني</span>
+      <h2 class="text-4xl sm:text-5xl font-bold text-white mt-2">مظاهر الازدهار الفكري والفني</h2>
+      <div class="greek-divider mt-5"><span>❖</span></div>
+    </div>
+
+    <!-- الازدهار الفكري -->
+    <h3 class="reveal text-2xl sm:text-3xl font-bold text-gold-300 mb-8 flex items-center gap-3">
+      <span class="w-10 h-10 rounded-xl bg-gold-500 text-aegean-950 flex items-center justify-center text-lg font-bold font-display">1</span>
+      الازدهار الفكري
+    </h3>
+    <div class="grid md:grid-cols-3 gap-6 mb-14">
+      <div class="reveal d1 bg-white/5 border border-white/10 rounded-3xl p-7 hover:border-gold-500/50 transition">
+        <span class="text-4xl">🤔</span>
+        <h4 class="text-xl font-bold text-gold-300 mt-3 mb-3">الفلسفة</h4>
+        <p class="text-aegean-100 leading-relaxed text-sm">بحث الحكيماء عن الحقيقة والعدالة والفضيلة بالعقل لا بالأساطير، واهتمّوا بقضايا الإنسان والمجتمع، وأسّسوا المدارس الفكرية الكبرى.</p>
+      </div>
+      <div class="reveal d2 bg-white/5 border border-white/10 rounded-3xl p-7 hover:border-gold-500/50 transition">
+        <span class="text-4xl">📜</span>
+        <h4 class="text-xl font-bold text-gold-300 mt-3 mb-3">التاريخ</h4>
+        <p class="text-aegean-100 leading-relaxed text-sm">ظهر المؤرّخون الذين دوّنوا أحداث عصرهم بالاستناد إلى الملاحظة والتحقيق ونقد المصادر، فأرسوا دعائم الكتابة التاريخية العلمية.</p>
+      </div>
+      <div class="reveal d3 bg-white/5 border border-white/10 rounded-3xl p-7 hover:border-gold-500/50 transition">
+        <span class="text-4xl">🔬</span>
+        <h4 class="text-xl font-bold text-gold-300 mt-3 mb-3">العلوم</h4>
+        <p class="text-aegean-100 leading-relaxed text-sm">تقدّمت الرياضيات والطبّ والفلك والفيزياء بفضل روح الملاحظة والتجربة والبرهنة، وطُبّقت في الهندسة والعمارة والصحة العمومية.</p>
+      </div>
+    </div>
+
+    <!-- الازدهار الفني -->
+    <h3 class="reveal text-2xl sm:text-3xl font-bold text-gold-300 mb-8 flex items-center gap-3">
+      <span class="w-10 h-10 rounded-xl bg-gold-500 text-aegean-950 flex items-center justify-center text-lg font-bold font-display">2</span>
+      الازدهار الفني
+    </h3>
+    <div class="grid md:grid-cols-3 gap-6 mb-14">
+      <div class="reveal d1 bg-white/5 border border-white/10 rounded-3xl p-7 hover:border-gold-500/50 transition">
+        <span class="text-4xl">🎭</span>
+        <h4 class="text-xl font-bold text-gold-300 mt-3 mb-3">المسرح</h4>
+        <p class="text-aegean-100 leading-relaxed text-sm">ازدهر المسرح في مهرجانات الإله ديونيسوس بنوعيه: <strong>المأساة</strong> المستوحاة من الأساطير، و<strong>الكوميديا</strong> الساخرة، وشُيّد مسرح ديونيسوس الضخم جنوب الأكروبول.</p>
+      </div>
+      <div class="reveal d2 bg-white/5 border border-white/10 rounded-3xl p-7 hover:border-gold-500/50 transition">
+        <span class="text-4xl">🗿</span>
+        <h4 class="text-xl font-bold text-gold-300 mt-3 mb-3">النحت</h4>
+        <p class="text-aegean-100 leading-relaxed text-sm">بلغ النحت ذروته بالبحث عن الجمال المثالي وتناسق أعضاء الجسم والحركة الواقعية، وزُيّنت المعابد — وعلى رأسها <strong>البارثينون</strong> — بأروع التماثيل والنقوش.</p>
+      </div>
+      <div class="reveal d3 bg-white/5 border border-white/10 rounded-3xl p-7 hover:border-gold-500/50 transition">
+        <span class="text-4xl">🏺</span>
+        <h4 class="text-xl font-bold text-gold-300 mt-3 mb-3">الخزف</h4>
+        <p class="text-aegean-100 leading-relaxed text-sm">تميّزت الأواني الخزفية (الأمفورا…) بزخارف ذات <strong>أشكال سوداء</strong> على أرضية حمراء ثم العكس، تصوّر مشاهد من الأساطير والحياة اليومية، وصدّرتها أثينا إلى العالم.</p>
+      </div>
+    </div>
+
+    <!-- أعلام إغريق -->
+    <div class="reveal">
+      <h3 class="text-2xl sm:text-3xl font-bold text-white mb-3 flex items-center gap-3"><span class="text-3xl">🌟</span> أعلام الفكر والفن الإغريقي</h3>
+      <p class="text-aegean-200 mb-6">تصفّح الشخصيات حسب الميدان</p>
+      <div class="flex flex-wrap gap-3 mb-8" id="fig-tabs">
+        <button class="tab-btn active bg-white/10 text-white border border-white/20 rounded-xl px-5 py-2.5 font-bold text-sm transition" data-tab="philo">🤔 الفلسفة</button>
+        <button class="tab-btn bg-white/10 text-white border border-white/20 rounded-xl px-5 py-2.5 font-bold text-sm transition" data-tab="hist">📜 التاريخ</button>
+        <button class="tab-btn bg-white/10 text-white border border-white/20 rounded-xl px-5 py-2.5 font-bold text-sm transition" data-tab="sci">🔬 العلوم</button>
+        <button class="tab-btn bg-white/10 text-white border border-white/20 rounded-xl px-5 py-2.5 font-bold text-sm transition" data-tab="theater">🎭 المسرح</button>
+        <button class="tab-btn bg-white/10 text-white border border-white/20 rounded-xl px-5 py-2.5 font-bold text-sm transition" data-tab="sculpt">🗿 النحت</button>
+      </div>
+
+      <div id="fig-panels"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= الخاتمة ================= -->
+<section id="conclusion" class="py-20 scroll-mt-20">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12 reveal">
+      <span class="text-gold-600 font-bold text-sm tracking-widest">05 · حصيلة الدرس</span>
+      <h2 class="text-4xl sm:text-5xl font-bold text-aegean-900 mt-2">الخاتمة</h2>
+      <div class="greek-divider mt-5"><span>❖</span></div>
+    </div>
+    <div class="reveal d1 bg-gradient-to-b from-aegean-900 to-aegean-800 rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+      <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-gold-500 via-gold-300 to-gold-500"></div>
+      <p class="text-lg sm:text-xl text-aegean-50 leading-loose text-center">
+        تمكّنت أثينا خلال العصر الكلاسيكي من تحويل أزمتها الاجتماعية والسياسية إلى <strong class="text-gold-300">ثورة سياسية</strong> أرست <strong class="text-gold-300">أول نظام ديمقراطي في العالم</strong> بمؤسساته المنتخبة، وإن ظلّ محدودًا بحدود المواطنة الضيّقة. كما جعل الرفاه والحرّية المدينةَ حاضنةً <strong class="text-gold-300">للإبداع الفكري والفني</strong> الذي هيّأ قيم الحداثة الغربية، فبقيت أثينا شاهدة على قدرة الإنسان على بناء نظمه وإبداع حضارته، رغم أنّ الحرب البيلوبونيسية (404 ق.م) أنهت عصرها الذهبي دون أن تُطفئ إشعاعها.
+      </p>
+      <div class="mt-8 text-center">
+        <span class="inline-block text-gold-400 font-display italic text-xl">« ما حكم أثينا لم يكن حُكم رجال واحد، بل حُكم أغلبية الشعب » — بيريكلاس</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= أنشطة مهارية ================= -->
+<section id="activities" class="py-20 bg-white scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-14 reveal">
+      <span class="text-gold-600 font-bold text-sm tracking-widest">06 · تطبيق وتقييم</span>
+      <h2 class="text-4xl sm:text-5xl font-bold text-aegean-900 mt-2">أنشطة مهارية</h2>
+      <div class="greek-divider mt-5"><span>❖</span></div>
+    </div>
+
+    <!-- النشاط 1: وثيقة -->
+    <div class="reveal mb-12">
+      <h3 class="text-2xl font-bold text-aegean-800 mb-4 flex items-center gap-3"><span class="bg-gold-500 text-aegean-950 w-9 h-9 rounded-lg flex items-center justify-center font-display font-bold">1</span> 📄 استثمار وثيقة</h3>
+      <div class="grid lg:grid-cols-2 gap-8 items-start">
+        <div class="doc-paper rounded-2xl p-8 shadow-lg border border-gold-500/30">
+          <p class="text-xs text-gold-600 font-bold mb-3">وثيقة : خطبة بيريكلاس (نقلاً عن المؤرّخ توسيديد)</p>
+          <p class="font-display text-lg leading-loose text-slate-800">« إنّ دستورنا السياسي لا يقلّد قوانين جيراننا، بل نحن نموذج لهم لا مقلّدون… وقد سمّينا نظامَنا <strong>ديمقراطية</strong> لأن الدولة في يد <strong>الأكثرية</strong> لا الأقلية… والقانون عندنا يضمن <strong>العدالة للجميع</strong> في خصوماتهم الخاصة، أمّا شؤون الدولة فما يرفع أحدًا فوق الآخر إلا تميّزه في الفضيلة… »</p>
+        </div>
+        <div>
+          <ol class="space-y-3 text-slate-700 mb-5 list-decimal list-inside font-semibold">
+            <li>حدّد من الوثيقة نوع النظام السياسي بأثينا واشرح معناه لغويًا.</li>
+            <li>استخرج من الوثيقة مبدأين من مبادئ هذا النظام.</li>
+            <li>بيّن محدودية هذه الديمقراطية بالاعتماد على مكتسباتك.</li>
+          </ol>
+          <button id="doc-answers" class="bg-aegean-900 text-gold-400 font-bold rounded-xl px-6 py-3 hover:bg-aegean-800 transition no-print">👁️ عرض عناصر الإجابة</button>
+          <div id="doc-answers-box" class="hidden mt-5 bg-aegean-50 border border-aegean-200 rounded-2xl p-6 text-sm leading-relaxed text-slate-700 space-y-2">
+            <p><strong class="text-aegean-800">1)</strong> النظام الديمقراطي: «ديموس» أي الشعب + «كراتوس» أي السلطة، فهو حكم الشعب بالشعب لفائدة الشعب.</p>
+            <p><strong class="text-aegean-800">2)</strong> المبدآن: سيادة الأكثرية (الشعب) + المساواة أمام القانون والعدالة للجميع.</p>
+            <p><strong class="text-aegean-800">3)</strong> كانت محدودة إذ استثنت النساء والأجانب (الميتيك) والعبيد، فلم يشمل حقّ المواطنة سوى أقلية من السكان.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- النشاط 2: ترتيب الخط الزمني -->
+    <div class="reveal mb-12 bg-aegean-950 rounded-3xl p-8 shadow-xl">
+      <h3 class="text-2xl font-bold text-gold-300 mb-3 flex items-center gap-3"><span class="bg-gold-500 text-aegean-950 w-9 h-9 rounded-lg flex items-center justify-center font-display font-bold">2</span> 🕰️ نشاط الخط الزمني</h3>
+      <p class="text-aegean-100 mb-6">انقر على الأحداث بالترتيب الزمني الصحيح <strong class="text-gold-400">(من الأقدم إلى الأحدث)</strong>:</p>
+      <div id="order-chips" class="flex flex-wrap gap-3 mb-6"></div>
+      <div class="flex flex-wrap items-center gap-4">
+        <div id="order-result" class="font-bold"></div>
+        <button id="order-reset" class="bg-white/10 border border-gold-500/40 text-gold-300 rounded-xl px-5 py-2 font-bold text-sm hover:bg-white/20 transition no-print">🔄 إعادة المحاولة</button>
+      </div>
+    </div>
+
+    <!-- النشاط 3: صح وخطأ -->
+    <div class="reveal mb-12">
+      <h3 class="text-2xl font-bold text-aegean-800 mb-6 flex items-center gap-3"><span class="bg-gold-500 text-aegean-950 w-9 h-9 rounded-lg flex items-center justify-center font-display font-bold">3</span> ⚖️ صح أم خطأ؟</h3>
+      <div id="tf-list" class="space-y-4"></div>
+    </div>
+
+    <!-- النشاط 4: اختبار -->
+    <div class="reveal">
+      <h3 class="text-2xl font-bold text-aegean-800 mb-6 flex items-center gap-3"><span class="bg-gold-500 text-aegean-950 w-9 h-9 rounded-lg flex items-center justify-center font-display font-bold">4</span> 🎯 اختبار المعارف</h3>
+      <div class="bg-gradient-to-b from-aegean-50 to-white rounded-3xl border border-aegean-100 p-6 sm:p-10 shadow-lg">
+        <div id="quiz" class="space-y-8"></div>
+        <div id="quiz-score" class="mt-8 text-center text-xl font-bold text-aegean-900 hidden"></div>
+        <div class="text-center mt-6 no-print">
+          <button id="quiz-reset" class="bg-aegean-900 text-gold-400 font-bold rounded-xl px-8 py-3 hover:bg-aegean-800 transition">🔄 إعادة الاختبار</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= خاتمة الصفحة ================= -->
+<footer class="bg-aegean-950 text-aegean-100 py-14 relative overflow-hidden">
+  <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-gold-500 via-gold-300 to-gold-500"></div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+    <span class="text-4xl">🏛️</span>
+    <h3 class="font-display text-2xl font-bold text-white mt-3">أثينا في العصر الكلاسيكي</h3>
+    <p class="text-gold-400 font-bold mt-1">إعداد الأستاذ رياض سليمي</p>
+    <p class="text-aegean-200 text-sm mt-3 leading-relaxed">
+      المستوى : السابعة أساسي · وفق البرنامج الرسمي لمادة التاريخ<br>
+      وزارة التربية — الجمهورية التونسية · السنة الدراسية 2026 / 2027
+    </p>
+    <div class="greek-divider mt-8"><span>❖</span></div>
+    <p class="text-aegean-300 text-xs mt-6">درس تفاعلي داعم للزمن الصفي — جميع الحقوق محفوظة للأستاذ المحرِّر</p>
+  </div>
+</footer>
+
+<!-- زر العودة للأعلى -->
+<button id="to-top" class="no-print fixed bottom-6 left-6 w-12 h-12 rounded-full bg-aegean-900 text-gold-400 text-xl shadow-xl border border-gold-500/40 opacity-0 pointer-events-none transition hover:bg-aegean-800 z-40" aria-label="العودة للأعلى">↑</button>
+
+<script>
+/* ================= بيانات ================= */
+const timelineData = [
+  {year:'621 ق.م', title:'قوانين دراكو', icon:'📜',
+   text:'أوّل قوانين مكتوبة في أثينا، ميّزت بالقسوة الشديدة حتى سُمّيت «القوانين الدموية»، لكنّها كسرت احتكار الأرستقراطية للقانون العرفي ومهّدت الطريق للإصلاحات اللاحقة.'},
+  {year:'594 ق.م', title:'إصلاحات صولون', icon:'⚖️',
+   text:'ألغى ديون الفلاحين ومنع استرقاق الأحرار بسبب الدين، وقسّم المجتمع إلى 4 طبقات حسب الثروة لا حسب النسب، وأسّس محكمة الشعب (الهيلياية) — وهي إصلاحات مُهِّدة للديمقراطية.'},
+  {year:'508 ق.م', title:'إصلاحات كليستيناس', icon:'🏛️',
+   text:'«أبو الديمقراطية»: أعاد تقسيم أثينا إلى 10 قبائل لكسر نفوذ الأرستقراطية، وأنشأ مجلس الخمسمائة (البولي)، ووسّع صلاحيات الإيككليسيا، وسنّ نظام الطرد (الأوستراكيزم) لحماية النظام.'},
+  {year:'443 – 429 ق.م', title:'إصلاحات بيريكلاس', icon:'👑',
+   text:'«العصر الذهبي»: أرسى الديمقراطية المباشرة بدفع أجر لشاغلي الوظائف العمومية واختيار القضاة بالقرعة، ورسّخ المساواة أمام القانون، فصار كل مواطن شريكًا في الحكم.'}
+];
+
+const figures = {
+  philo: [
+    {n:'سقراط', d:'470 – 399 ق.م', f:'الفلسفة', c:'رائد الفلسفة الأخلاقية، صاحب منهج الحوار والتساؤل («اعرف نفسك بنفسك»)، أُعدم بتهمة إفساد الشباب.', q:'« الحياة غير المفكَّر فيها لا تستحق أن تُعاش »'},
+    {n:'أفلاطون', d:'427 – 347 ق.م', f:'الفلسفة', c:'تلميذ سقراط ومؤسّس «الأكاديمية» أولى جامعات الغرب، صاحب كتاب «الجمهورية» في العدالة والدولة المثالية.', q:'« كتاب الجمهورية »'},
+    {n:'أرسطو', d:'384 – 322 ق.م', f:'الفلسفة والعلوم', c:'تلميذ أفلاطون ومؤسّس مدرسة «اللوسيوم»، منظّر المنطق والسياسة والأخلاق، ومعمّق لعلوم النفس والطبيعة.', q:'« الإنسان حيوان سياسي بالطبع »'}
+  ],
+  hist: [
+    {n:'هيرودوت', d:'484 – 425 ق.م', f:'التاريخ', c:'«أبو التاريخ»، دوّن في كتابه «التواريخ» الحروب الميدية بين الإغريق والفرس بالاستناد إلى التنقّي والاستقصاء.', q:'« التواريخ »'},
+    {n:'توسيديد', d:'460 – 395 ق.م', f:'التاريخ', c:'مؤرّخ الحرب البيلوبونيسية بين أثينا وإسبرطة، التزم الدقة ونقد المصادر فأرسى المنهج العلمي في التأريخ.', q:'« تاريخ الحرب البيلوبونيسية »'}
+  ],
+  sci: [
+    {n:'فيثاغورس', d:'حوالي 580 – 500 ق.م', f:'الرياضيات', c:'وضع النظرية الشهيرة في المثلث القائم (نظرية فيثاغورس) وأسّس مدرسة رياضية-فلسفية في جنوب إيطاليا.', q:'نظرية فيثاغورس'},
+    {n:'أبقراط', d:'حوالي 460 – 370 ق.م', f:'الطب', c:'«أب الطب»، فصل الطب عن السحر والخرافة، وأرسى قواعد الملاحظة السريرية، ونُسب إليه «القسم الطبي» الشهير.', q:'قسم أبقراط'},
+    {n:'ديموقريطس', d:'حوالي 460 – 370 ق.م', f:'الفيزياء', c:'صاحب نظرية «الذرّة»: افترض أن المادة تتكوّن من دقائق صغيرة غير قابلة للتجزئة، إرهاصة مبكّرة للعلوم الحديثة.', q:'نظرية الذرّة'}
+  ],
+  theater: [
+    {n:'أسخيلوس', d:'525 – 456 ق.م', f:'المأساة', c:'«أب المأساة»، طوّر فنون المسرح وأضاف ممثّلًا ثانيًا، من أعماله «الفُرس» و«بروميثيوس المقيَّد».', q:'« بروميثيوس المقيَّد »'},
+    {n:'سوفوكل', d:'496 – 406 ق.م', f:'المأساة', c:'أستاذ المأساة في ذروتها، من روائعه «أوديب ملكًا» و«أنتيغونا» اللتان تتناولان القدر والقانون.', q:'« أوديب ملكًا »'},
+    {n:'يوريبيديس', d:'480 – 406 ق.م', f:'المأساة', c:'«أكثر المسرحيين تراجيديةً»، اهتم بالمشاعر الإنسانية والمرأة في مسرحياته مثل «ميديا».', q:'« ميديا »'},
+    {n:'أريستوفان', d:'444 – 380 ق.م', f:'الكوميديا', c:'أعظم شعراء الكوميديا الساخرة، انتقد السياسيين والمثقفين في أعمال مثل «الفرسان» و«الغيوم».', q:'« الغيوم »'}
+  ],
+  sculpt: [
+    {n:'فيدياس', d:'حوالي 500 – 432 ق.م', f:'النحت', c:'أعظم نحّاتي العصر الكلاسيكي، صمّم زخارف البارثينون ونحت تمثالي «أثينا العذراء» و«زيوس الأولمبي» من عجائب العالم.', q:'معمّار البارثينون الفني'},
+    {n:'ميرون', d:'نشط حوالي 480 – 440 ق.م', f:'النحت', c:'اشتهر بتمثيل الحركة في النحت، وتُعدّ رائعته «رامي القرص» نموذجًا للتناغم الرياضي في جسم الإنسان.', q:'« رامي القرص »'},
+    {n:'بوليكليتوس', d:'نشط حوالي 450 – 420 ق.م', f:'النحت', c:'وضع «القانون النحتي» الذي يحدّد النِّسَب المثالية لجسم الإنسان، وتجسّده رائعته «حامل الرمح».', q:'« حامل الرمح »'}
+  ]
+};
+
+const tfData = [
+  {s:'منحت الديمقراطية الأثينية حقّ التصويت للنساء.', a:false, e:'خطأ: كانت النساء مستثنيات من المواطنة مع الأجانب والعبيد.'},
+  {s:'تولّى بيريكلاس زعامة أثينا خلال القرن 5 ق.م ودفعت أجرًا لشاغلي الوظائف.', a:true, e:'صحيح: هي من إصلاحاته لتوسيع المشاركة.'},
+  {s:'يضمّ مجلس البولي (مجلس الخمسمائة) خمسمائة عضو يُنتخبون بالقرعة.', a:true, e:'صحيح: خمسون عضوًا عن كل قبيلة من القبائل العشر.'},
+  {s:'تمتّع العبيد في أثينا بكامل حقوق المواطنة.', a:false, e:'خطأ: كانوا مُستعبَدين بلا أيّ حقوق سياسية.'},
+  {s:'هيرودوت هو مؤرّخ الحرب البيلوبونيسية.', a:false, e:'خطأ: هيرودوت «أب التاريخ» دوّن الحروب الميدية، أمّا الحرب البيلوبونيسية فدوّنها توسيديد.'}
+];
+
+const quizData = [
+  {q:'ما المعنى اللغوي لكلمة «ديمقراطية»؟', opts:['حكم النخبة','حكم الشعب','حكم الإله','حكم القضاة'], c:1},
+  {q:'في أي سنة تمّت إصلاحات صولون؟', opts:['621 ق.م','508 ق.م','594 ق.م','443 ق.م'], c:2},
+  {q:'من هو المُصلِح الذي قسّم أثينا إلى عشر قبائل وأنشأ مجلس الخمسمائة؟', opts:['بيريكلاس','صولون','دراكو','كليستيناس'], c:3},
+  {q:'ما هي المؤسسة التي تضمّ جميع المواطنين فوق العشرين سنة؟', opts:['البولي','الإيككليسيا','الهيلياية','الأريوباغ'], c:1},
+  {q:'من نحّت تمثال «أثينا العذراء» وزخارف البارثينون؟', opts:['ميرون','بوليكليتوس','فيدياس','أرسطو'], c:2}
+];
+
+const orderEvents = [
+  {t:'إصلاحات بيريكلاس', pos:4},
+  {t:'قوانين دراكو', pos:1},
+  {t:'إصلاحات كليستيناس', pos:3},
+  {t:'إصلاحات صولون', pos:2}
+];
+
+/* ================= أدوات عامة ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+/* شريط التقدم + زر الأعلى */
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+  $('#progress').style.width = pct + '%';
+  const tt = $('#to-top');
+  if (h.scrollTop > 500) { tt.classList.remove('opacity-0','pointer-events-none'); }
+  else { tt.classList.add('opacity-0','pointer-events-none'); }
+});
+$('#to-top').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+/* قائمة الجوال */
+$('#menu-btn').addEventListener('click', () => $('#mobile-menu').classList.toggle('hidden'));
+$$('#mobile-menu a').forEach(a => a.addEventListener('click', () => $('#mobile-menu').classList.add('hidden')));
+
+/* الظهور عند التمرير */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revObs.unobserve(e.target); } });
+}, {threshold: .12});
+$$('.reveal').forEach(el => revObs.observe(el));
+
+/* تمييز الرابط النشط */
+const secObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      $$('.nav-link').forEach(l => l.classList.remove('active'));
+      const link = document.querySelector('.nav-link[href="#' + e.target.id + '"]');
+      if (link) link.classList.add('active');
+    }
+  });
+}, {rootMargin:'-40% 0px -55% 0px'});
+['objectives','intro','element1','element2','conclusion','activities'].forEach(id => {
+  const el = document.getElementById(id); if (el) secObs.observe(el);
+});
+
+/* المفاهيم */
+$$('.concept').forEach(c => {
+  c.addEventListener('click', () => {
+    const p = c.querySelector('.concept-def');
+    p.textContent = c.dataset.def;
+    p.classList.add('text-aegean-800','font-semibold');
+    c.classList.add('ring-2','ring-gold-500');
+    setTimeout(() => c.classList.remove('ring-2','ring-gold-500'), 800);
+  });
+});
+
+/* الخط الزمني */
+const tl = $('#timeline');
+timelineData.forEach((d, i) => {
+  const b = document.createElement('button');
+  b.className = 'tl-node relative flex flex-col items-center gap-2 min-w-[110px] text-center group';
+  b.innerHTML = `
+    <div class="tl-dot w-10 h-10 rounded-full bg-aegean-950 border-2 border-gold-500 text-lg flex items-center justify-center z-10 group-hover:bg-aegean-800">${d.icon}</div>
+    <span class="text-gold-400 font-bold text-sm whitespace-nowrap">${d.year}</span>
+    <span class="text-aegean-100 text-xs font-semibold whitespace-nowrap">${d.title}</span>`;
+  b.addEventListener('click', () => {
+    $$('.tl-node').forEach(n => n.classList.remove('active'));
+    b.classList.add('active');
+    $('#tl-detail').innerHTML = `
+      <p class="text-gold-400 font-bold text-lg font-display mb-1">${d.icon} ${d.title} — ${d.year}</p>
+      <p>${d.text}</p>`;
+  });
+  tl.appendChild(b);
+});
+
+/* التبويبات والشخصيات */
+function renderFigures(key){
+  const wrap = $('#fig-panels');
+  wrap.innerHTML = `<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5" data-panel="${key}">
+    ${figures[key].map(f => `
+      <div class="fig-card bg-white rounded-2xl p-6 shadow-lg transition-all duration-300 border-b-4 border-gold-500">
+        <div class="flex items-center justify-between">
+          <span class="text-2xl">👤</span>
+          <span class="text-[11px] font-bold bg-aegean-100 text-aegean-800 rounded-full px-3 py-1">${f.f}</span>
+        </div>
+        <h4 class="font-display text-xl font-bold text-aegean-900 mt-3">${f.n}</h4>
+        <p class="text-gold-600 text-xs font-bold mb-2">${f.d}</p>
+        <p class="text-slate-600 text-sm leading-relaxed">${f.c}</p>
+        <p class="text-aegean-700 text-xs font-bold mt-3 pt-3 border-t border-dashed border-aegean-200">❝ ${f.q} ❞</p>
+      </div>`).join('')}
+  </div>`;
+}
+renderFigures('philo');
+$$('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderFigures(btn.dataset.tab);
+  });
+});
+
+/* إجابات الوثيقة */
+$('#doc-answers').addEventListener('click', () => {
+  $('#doc-answers-box').classList.toggle('hidden');
+});
+
+/* ترتيب الأحداث */
+let orderState = [];
+function buildOrder(){
+  orderState = [];
+  const box = $('#order-chips');
+  box.innerHTML = '';
+  orderEvents.forEach((e, i) => {
+    const b = document.createElement('button');
+    b.className = 'chip-order bg-white/10 border border-gold-500/40 text-gold-200 rounded-xl px-5 py-3 font-bold hover:bg-gold-500/20 transition';
+    b.textContent = e.t;
+    b.addEventListener('click', () => pickOrder(i, b));
+    box.appendChild(b);
+  });
+  $('#order-result').innerHTML = '';
+  $('#order-result').className = 'font-bold';
+}
+function pickOrder(i, btn){
+  if (btn.disabled) return;
+  btn.disabled = true;
+  const e = orderEvents[i];
+  orderState.push({...e, chosen: orderState.length + 1});
+  btn.classList.add('ring-2','ring-gold-400');
+  btn.textContent = e.t + ' — ' + orderState.length;
+  if (orderState.length === orderEvents.length) {
+    const ok = orderState.every(x => x.pos === x.chosen);
+    const r = $('#order-result');
+    r.innerHTML = ok
+      ? '🎉 <span class="text-gold-300">أحسنت! الترتيب صحيح تمامًا:</span><br><span class="text-aegean-100 text-sm font-normal">قوانين دراكو (621 ق.م) ← إصلاحات صولون (594 ق.م) ← إصلاحات كليستيناس (508 ق.م) ← إصلاحات بيريكلاس (443 – 429 ق.م)</span>'
+      : '❌ <span class="text-red-300">ترتيب غير صحيح، حاول من جديد!</span>';
+    r.className = 'font-bold';
+  }
+}
+$('#order-reset').addEventListener('click', buildOrder);
+buildOrder();
+
+/* صح / خطأ */
+const tfBox = $('#tf-list');
+tfData.forEach((item, i) => {
+  const div = document.createElement('div');
+  div.className = 'bg-aegean-50 border border-aegean-100 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center gap-4 justify-between';
+  div.innerHTML = `
+    <p class="font-semibold text-slate-700"><span class="text-aegean-500 font-bold">${i+1}.</span> ${item.s}</p>
+    <div class="flex gap-3 shrink-0">
+      <button class="tf-btn bg-white border-2 border-aegean-200 rounded-xl px-6 py-2 font-bold text-aegean-800 hover:border-aegean-500 transition" data-v="true">✔ صح</button>
+      <button class="tf-btn bg-white border-2 border-aegean-200 rounded-xl px-6 py-2 font-bold text-aegean-800 hover:border-aegean-500 transition" data-v="false">✘ خطأ</button>
+    </div>
+    <p class="tf-exp hidden text-sm font-bold w-full sm:w-auto"></p>`;
+  const btns = div.querySelectorAll('.tf-btn');
+  const exp = div.querySelector('.tf-exp');
+  btns.forEach(b => b.addEventListener('click', () => {
+    const val = b.dataset.v === 'true';
+    const correct = val === item.a;
+    btns.forEach(x => x.disabled = true);
+    b.classList.add(correct ? 'correct' : 'wrong');
+    exp.textContent = (correct ? '✅ ' : '❌ ') + item.e;
+    exp.className = 'tf-exp text-sm font-bold w-full sm:w-auto ' + (correct ? 'text-olive' : 'text-red-700');
+  }));
+  tfBox.appendChild(div);
+});
+
+/* الاختبار */
+function buildQuiz(){
+  const box = $('#quiz');
+  box.innerHTML = '';
+  window._quizScore = 0; window._quizDone = 0;
+  $('#quiz-score').classList.add('hidden');
+  quizData.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.className = 'bg-white rounded-2xl border border-aegean-100 p-6 shadow-sm';
+    div.innerHTML = `<p class="font-bold text-aegean-900 mb-4"><span class="text-gold-600">${qi+1}.</span> ${item.q}</p>
+      <div class="grid sm:grid-cols-2 gap-3">
+        ${item.opts.map((o, oi) => `<button class="opt-btn bg-aegean-50 border-2 border-aegean-100 rounded-xl px-4 py-3 text-right font-semibold text-slate-700 hover:border-aegean-400 transition" data-c="${oi === item.c}">${o}</button>`).join('')}
+      </div>
+      <p class="q-exp hidden mt-3 text-sm font-bold"></p>`;
+    const btns = div.querySelectorAll('.opt-btn');
+    const exp = div.querySelector('.q-exp');
+    btns.forEach(b => b.addEventListener('click', () => {
+      const ok = b.dataset.c === 'true';
+      btns.forEach(x => { x.disabled = true; if (x.dataset.c === 'true') x.classList.add('correct'); });
+      if (!ok) b.classList.add('wrong');
+      window._quizDone++;
+      if (ok) window._quizScore++;
+      exp.textContent = ok ? '✅ إجابة صحيحة!' : '❌ إجابة خاطئة — الإجابة الصحيحة مظلّلة بالأخضر.';
+      exp.className = 'q-exp mt-3 text-sm font-bold ' + (ok ? 'text-olive' : 'text-red-700');
+      if (window._quizDone === quizData.length) {
+        const sc = $('#quiz-score');
+        sc.classList.remove('hidden');
+        const msg = window._quizScore === quizData.length ? '🏆 ممتاز! أنت مؤرّخ صغير.' : window._quizScore >= 3 ? '👏 جيد جدًا، راجع بعض المحطات.' : '📚 أحسن المذاكرة ثم أعد المحاولة!';
+        sc.innerHTML = `نتيجتك : <span class="text-gold-600">${window._quizScore} / ${quizData.length}</span> — ${msg}`;
+        sc.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+    }));
+    box.appendChild(div);
+  });
+}
+$('#quiz-reset').addEventListener('click', () => { buildQuiz(); $('#quiz').scrollIntoView({behavior:'smooth', block:'start'}); });
+buildQuiz();
+</script>
+</body>
+            </html>
